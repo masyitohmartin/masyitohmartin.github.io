@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Pelaporan Ruang Melati</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+<h2>Sistem Pengelolaan Laporan Pelayanan Bulanan</h2>
+<p>Ruang Melati – RS AK Gani Palembang</p>
+</header>
+
+<nav>
+<button onclick="showTab('ibu')">Ibu Bersalin & Nifas</button>
+<button onclick="showTab('imunisasi')">Imunisasi</button>
+<button onclick="showTab('dashboard')">Dashboard & Laporan</button>
+</nav>
+
+<div class="container">
+
+<section id="ibu" class="tab">
+<div class="card">
+<h3>Form Ibu Bersalin & Nifas</h3>
+
+<input type="text" id="namaIbu" placeholder="Nama Ibu">
+<input type="text" id="namaSuami" placeholder="Nama Suami">
+<input type="date" id="tglLahirIbu">
+<input type="number" id="umurIbu" placeholder="Umur" readonly>
+<input type="text" id="alamatIbu" placeholder="Alamat">
+<input type="text" id="nikIbu" placeholder="NIK (16 digit)">
+<input type="date" id="tglMelahirkan">
+
+<select id="penolong">
+<option value="">Penolong</option>
+<option>Dokter Spesialis</option>
+<option>Bidan</option>
+</select>
+
+<select id="caraMelahirkan">
+<option value="">Cara Melahirkan</option>
+<option>Normal</option>
+<option>SC</option>
+<option>Vakum</option>
+<option>Forceps</option>
+</select>
+
+<input type="text" id="tempatMelahirkan" placeholder="Tempat Melahirkan">
+
+<label><input type="checkbox" id="partograf"> Partograf</label>
+<label><input type="checkbox" id="kia"> Dicatat Buku KIA</label>
+
+<select id="keadaanIbu">
+<option value="">Keadaan Ibu</option>
+<option>Hidup</option>
+<option>Meninggal</option>
+</select>
+
+<select id="keadaanBayi">
+<option value="">Keadaan Bayi</option>
+<option>Hidup</option>
+<option>Meninggal</option>
+</select>
+
+<label>Masa Nifas:</label>
+<label><input type="checkbox" class="kf" value="KF1"> KF1</label>
+<label><input type="checkbox" class="kf" value="KF2"> KF2</label>
+<label><input type="checkbox" class="kf" value="KF3"> KF3</label>
+<label><input type="checkbox" class="kf" value="KF4"> KF4</label>
+
+<select id="vitA">
+<option value="">Vitamin A</option>
+<option>Diberikan</option>
+<option>Tidak</option>
+</select>
+
+<button onclick="simpanIbu()">Simpan Data</button>
+</div>
+
+<div class="card">
+<h3>Data Ibu</h3>
+<table>
+<thead>
+<tr>
+<th>Nama</th>
+<th>Tanggal</th>
+<th>Bayi</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="tabelIbu"></tbody>
+</table>
+</div>
+</section>
+
+<section id="imunisasi" class="tab hidden">
+<div class="card">
+<h3>Form Imunisasi</h3>
+
+<input type="text" id="namaBayi" placeholder="Nama Bayi">
+
+<label><input type="radio" name="jk" value="L"> L</label>
+<label><input type="radio" name="jk" value="P"> P</label>
+
+<input type="date" id="tglLahirBayi">
+<input type="text" id="namaOrtu" placeholder="Nama Orang Tua">
+<input type="text" id="alamatBayi" placeholder="Alamat">
+<input type="text" id="nikBayi" placeholder="NIK (16 digit)">
+<input type="text" id="noHp" placeholder="No HP (angka saja)">
+<input type="date" id="tglImunisasi">
+
+<select id="kategoriImunisasi">
+<option value="">Kategori</option>
+<option>24 Jam</option>
+<option>< 7 Hari</option>
+</select>
+
+<button onclick="simpanImunisasi()">Simpan Data</button>
+</div>
+
+<div class="card">
+<h3>Data Imunisasi</h3>
+<table>
+<thead>
+<tr>
+<th>Nama</th>
+<th>Tanggal</th>
+<th>Kategori</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="tabelImunisasi"></tbody>
+</table>
+</div>
+</section>
+
+<section id="dashboard" class="tab hidden">
+<div class="summary">
+<div>Total Ibu: <span id="totalIbu">0</span></div>
+<div>Bayi Hidup: <span id="bayiHidup">0</span></div>
+<div>Bayi Meninggal: <span id="bayiMeninggal">0</span></div>
+<div>Imun 24 Jam: <span id="imun24">0</span></div>
+<div>Imun <7 Hari: <span id="imun7">0</span></div>
+</div>
+
+<div class="card">
+<canvas id="barChart"></canvas>
+</div>
+
+<div class="card">
+<canvas id="pieChart"></canvas>
+</div>
+
+<button onclick="window.print()">🖨 Cetak Laporan</button>
+</section>
+
+</div>
+
+<footer>
+© 2026 RS AK Gani Palembang – Sistem Pelaporan Ruang Melati
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
